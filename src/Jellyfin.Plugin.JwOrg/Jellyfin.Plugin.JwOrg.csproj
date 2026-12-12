@@ -2,7 +2,7 @@
   <PropertyGroup>
     <AssemblyName>Jellyfin.Plugin.JwOrg</AssemblyName>
     <RootNamespace>Jellyfin.Plugin.JwOrg</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.2.7</Version>
     <Authors>Jellyfin JW.ORG Plugin Contributors</Authors>
     <Description>Jellyfin channel plugin for browsing and streaming public JW.ORG video media.</Description>
     <PackageId>Jellyfin.Plugin.JwOrg</PackageId>

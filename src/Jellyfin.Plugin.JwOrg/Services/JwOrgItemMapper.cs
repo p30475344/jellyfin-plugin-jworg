@@ -89,23 +89,18 @@ public sealed class JwOrgItemMapper : IJwOrgItemMapper
     /// <inheritdoc />
     public IReadOnlyList<MediaSourceInfo> MapMediaSources(JwOrgMediaItem mediaItem, Configuration.PluginConfiguration configuration)
     {
-        var isAudio = IsAudioItem(mediaItem);
-        var selectedFile = SelectFile(mediaItem.Files, isAudio, configuration.MaxVideoHeight);
-        if (selectedFile is null)
-        {
-            return [];
-        }
-
-        return [BuildMediaSource(mediaItem, selectedFile, isAudio)];
+        return BuildMediaSources(mediaItem, configuration);
     }
 
     private static ChannelItemInfo? MapMediaItem(JwOrgMediaItem mediaItem, Configuration.PluginConfiguration configuration)
     {
-        var isAudio = IsAudioItem(mediaItem);
-        if (SelectFile(mediaItem.Files, isAudio, configuration.MaxVideoHeight) is null)
+        var sources = BuildMediaSources(mediaItem, configuration);
+        if (sources.Count == 0)
         {
             return null;
         }
+
+        var isAudio = IsAudioItem(mediaItem);
 
         var durationTicks = mediaItem.Duration is { Ticks: > 0 } duration ? duration.Ticks : (long?)null;
 
@@ -129,8 +124,23 @@ public sealed class JwOrgItemMapper : IJwOrgItemMapper
             ProviderIds = new Dictionary<string, string>
             {
                 [ProviderIdName] = $"media:{mediaItem.LanguageCode}:{mediaItem.Key}"
-            }
+            },
+            // MediaSources must match the playback callback exactly, or Jellyfin falls back to a
+            // placeholder source whose Id (item GUID) the callback can never return -> "Source Error".
+            MediaSources = [sources[0]]
         };
+    }
+
+    private static List<MediaSourceInfo> BuildMediaSources(JwOrgMediaItem mediaItem, Configuration.PluginConfiguration configuration)
+    {
+        var isAudio = IsAudioItem(mediaItem);
+        var selectedFile = SelectFile(mediaItem.Files, isAudio, configuration.MaxVideoHeight);
+        if (selectedFile is null)
+        {
+            return [];
+        }
+
+        return [BuildMediaSource(mediaItem, selectedFile, isAudio)];
     }
 
     private static MediaSourceInfo BuildMediaSource(JwOrgMediaItem mediaItem, JwOrgMediaFile selectedFile, bool isAudio)

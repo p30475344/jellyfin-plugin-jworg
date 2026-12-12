@@ -1,6 +1,8 @@
 using Jellyfin.Plugin.JwOrg.Configuration;
 using Jellyfin.Plugin.JwOrg.Services;
 using MediaBrowser.Controller.Channels;
+using MediaBrowser.Model.Entities;
+using MediaBrowser.Model.MediaInfo;
 using Xunit;
 
 namespace Jellyfin.Plugin.JwOrg.Tests;
@@ -53,7 +55,37 @@ public sealed class JwOrgItemMapperTests
         Assert.Equal(ChannelItemType.Folder, result.Items[0].Type);
         Assert.Equal(ChannelItemType.Media, result.Items[1].Type);
         Assert.Equal("jworg:E:pub-jwb-202605_1_VIDEO", result.Items[1].Id);
-        Assert.Empty(result.Items[1].MediaSources);
+
+        // Item detail view must expose a real, playable source (not the server's placeholder).
+        var sources = result.Items[1].MediaSources;
+        Assert.Single(sources);
+        Assert.Equal("jworg:E:pub-jwb-202605_1_VIDEO", sources[0].Id);
+        Assert.Equal("https://cdn.example.test/video-720.mp4", sources[0].Path);
+        Assert.Equal(MediaProtocol.Http, sources[0].Protocol);
+    }
+
+    [Fact]
+    public void MapCategoryMediaSourcesMatchPlaybackCallback()
+    {
+        var mediaItem = new JwOrgMediaItem(
+            "E",
+            "pub-jwb-202605_1_VIDEO",
+            "May 2026 Broadcast",
+            null,
+            null,
+            null,
+            TimeSpan.FromMinutes(60),
+            [new JwOrgMediaFile("https://cdn.example.test/video-720.mp4", "720p", "mp4", 720, 1000, 2500000)]);
+
+        var item = _mapper.MapCategory(
+            new JwOrgCategory("E", "VOD", "Videos", null, null, [], [mediaItem], null),
+            new PluginConfiguration()).Items[0];
+        var callbackSources = _mapper.MapMediaSources(mediaItem, new PluginConfiguration());
+
+        // The app picks the source id from the item detail and sends it back as MediaSourceId;
+        // if the playback callback returned a different Id, Jellyfin replies NoCompatibleStream.
+        Assert.Equal(item.MediaSources[0].Id, callbackSources[0].Id);
+        Assert.Equal(item.MediaSources[0].Path, callbackSources[0].Path);
     }
 
     [Fact]

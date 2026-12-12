@@ -4,13 +4,21 @@
     "name": "JW Broadcasting",
     "description": "Browse and stream public JW.ORG videos as a Jellyfin Channel via JW Broadcasting.",
     "overview": "Adds a JW.ORG Channel to Jellyfin. The plugin browses public JW.ORG video categories and streams selected MP4 files directly from JW CDN URLs without downloading media locally.",
-    "owner": "dosje",
+    "owner": "pi-forgejo",
     "category": "Channels",
-    "imageUrl": "https://raw.githubusercontent.com/dosje/jellyfin-plugin-jworg/main/src/Jellyfin.Plugin.JwOrg/Images/thumbnail.png",
+    "imageUrl": "http://192.168.177.37:3010/pi-forgejo/jellyfin-plugin-jworg/raw/branch/main/src/Jellyfin.Plugin.JwOrg/Images/thumbnail.png",
     "versions": [
       {
+        "version": "0.2.7.0",
+        "changelog": "Fix \"Source Error\" on playback: the plugin now publishes the real media source with each channel item, so the item detail view and the playback callback return the same MediaSource Id and a playable path. Previously Jellyfin exposed a placeholder source (Id = item GUID) that the playback callback could never match -> NoCompatibleStream / Source Error.",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "http://192.168.177.37:3010/pi-forgejo/jellyfin-plugin-jworg/releases/download/v0.2.7/Jellyfin.Plugin.JwOrg_0.2.7.zip",
+        "checksum": "2fbfa354f5ee17114c3ac301d5055721",
+        "timestamp": "2026-12-12T11:37:35Z"
+      },
+      {
         "version": "0.2.6.0",
-        "changelog": "Two root causes found and fixed:\n1. HydrateMediaAsync only called GetMediaItemAsync when Files.Count == 0.\n   Items that arrived from the category listing with files but without image\n   data were never re-fetched, so the null image propagated to Jellyfin.\n   Now also fetches the full detail record when ImageUrl is null.\n2. ExtractImageUrl silently returned null for JSON arrays. Older JW.ORG API\n   responses can return thumbnail as [{url, width, height}, ...]. Added an\n   array branch that picks the first url property.\nDataVersion bumped to 7 to force Jellyfin to re-index all channel items\nand pick up correct image URLs. Users should also clear the image cache\nvia Admin \u2192 Dashboard \u2192 Troubleshooting \u2192 Clean image cache.",
+        "changelog": "Two root causes found and fixed:\n1. HydrateMediaAsync only called GetMediaItemAsync when Files.Count == 0.\n   Items that arrived from the category listing with files but without image\n   data were never re-fetched, so the null image propagated to Jellyfin.\n   Now also fetches the full detail record when ImageUrl is null.\n2. ExtractImageUrl silently returned null for JSON arrays. Older JW.ORG API\n   responses can return thumbnail as [{url, width, height}, ...]. Added an\n   array branch that picks the first url property.\nDataVersion bumped to 7 to force Jellyfin to re-index all channel items\nand pick up correct image URLs. Users should also clear the image cache\nvia Admin → Dashboard → Troubleshooting → Clean image cache.",
         "targetAbi": "10.11.0.0",
         "sourceUrl": "https://github.com/dosje/jellyfin-plugin-jworg/releases/download/v0.2.6/Jellyfin.Plugin.JwOrg_0.2.6.zip",
         "checksum": "14086bd833d7cbc3badbefa5d4ffcead",
@@ -26,7 +34,7 @@
       },
       {
         "version": "0.2.3.0",
-        "changelog": "When a user navigates into a language (or the root with a single language),\ninstead of showing the 6 top-level API categories (Audio, Featured\u00d73,\nLatest Videos, Video Categories), now shows:\n  1. Audio\n  2. Latest Videos (Neueste Videos)\n  3-16. All 14 VideoOnDemand sub-categories (Die Bibel, Familie, Musik, \u2026)\nFeatured / Empfehlungen folders are hidden as they have no image and\nadd no value over the direct category listing.\nAudio and VideoOnDemand sub-categories are fetched in parallel.\nDataVersion bumped to 6 to force a full re-index.",
+        "changelog": "When a user navigates into a language (or the root with a single language),\ninstead of showing the 6 top-level API categories (Audio, Featured×3,\nLatest Videos, Video Categories), now shows:\n  1. Audio\n  2. Latest Videos (Neueste Videos)\n  3-16. All 14 VideoOnDemand sub-categories (Die Bibel, Familie, Musik, …)\nFeatured / Empfehlungen folders are hidden as they have no image and\nadd no value over the direct category listing.\nAudio and VideoOnDemand sub-categories are fetched in parallel.\nDataVersion bumped to 6 to force a full re-index.",
         "targetAbi": "10.11.0.0",
         "sourceUrl": "https://github.com/dosje/jellyfin-plugin-jworg/releases/download/v0.2.3/Jellyfin.Plugin.JwOrg_0.2.3.zip",
         "checksum": "242e14694341d9214b6cc2e31a72a2a1",
@@ -50,7 +58,7 @@
       },
       {
         "version": "0.2.0.0",
-        "changelog": "- Add imageUrl to manifest.json pointing to logo.png on GitHub raw:\n  Jellyfin downloads this when installing and shows it in Admin\u2192Plugins\n  instead of the default puzzle piece\n- Bump DataVersion 4\u21925 to force Jellyfin to re-index the channel and\n  refresh the cached channel logo on the home screen",
+        "changelog": "- Add imageUrl to manifest.json pointing to logo.png on GitHub raw:\n  Jellyfin downloads this when installing and shows it in Admin→Plugins\n  instead of the default puzzle piece\n- Bump DataVersion 4→5 to force Jellyfin to re-index the channel and\n  refresh the cached channel logo on the home screen",
         "targetAbi": "10.11.0.0",
         "sourceUrl": "https://github.com/dosje/jellyfin-plugin-jworg/releases/download/v0.2.0/Jellyfin.Plugin.JwOrg_0.2.0.zip",
         "checksum": "bc0dbd460394de8caf9b36a36d512d41",
@@ -66,7 +74,7 @@
       },
       {
         "version": "0.1.8.0",
-        "changelog": "Logo was 256 KB (RGBA), banner was 3.5 MB (RGBA) \u2014 both caused display\nfailures in Jellyfin. Replaced with RGB PNGs: logo 2 KB, banner 30 KB.",
+        "changelog": "Logo was 256 KB (RGBA), banner was 3.5 MB (RGBA) — both caused display\nfailures in Jellyfin. Replaced with RGB PNGs: logo 2 KB, banner 30 KB.",
         "targetAbi": "10.11.0.0",
         "sourceUrl": "https://github.com/dosje/jellyfin-plugin-jworg/releases/download/v0.1.8/Jellyfin.Plugin.JwOrg_0.1.8.zip",
         "checksum": "5fefea90871157d96d0c168331ae7a67",
@@ -82,7 +90,7 @@
       },
       {
         "version": "0.1.6.0",
-        "changelog": "- Use languageAgnosticNaturalKey as the media item key: the media-items\n  API requires pub-jwb-137_1_VIDEO not pub-jwb-137_E_1_VIDEO (with the\n  embedded language code) \u2014 the language-specific naturalKey always\n  returned an empty response, breaking all playback via the callback\n- Add audio/MP3 support: new IsAudioFile() filter, audio MediaStream,\n  mp3 container, ChannelMediaType.Audio / ChannelMediaContentType.Song\n  so the Audio category and its subcategories play correctly\n- Add MediaType field to JwOrgMediaItem (default: \"video\") read from\n  the API \"type\" field to distinguish audio from video items\n- Declare Audio and Song in InternalChannelFeatures\n- DataVersion 4 to force re-index after key format change",
+        "changelog": "- Use languageAgnosticNaturalKey as the media item key: the media-items\n  API requires pub-jwb-137_1_VIDEO not pub-jwb-137_E_1_VIDEO (with the\n  embedded language code) — the language-specific naturalKey always\n  returned an empty response, breaking all playback via the callback\n- Add audio/MP3 support: new IsAudioFile() filter, audio MediaStream,\n  mp3 container, ChannelMediaType.Audio / ChannelMediaContentType.Song\n  so the Audio category and its subcategories play correctly\n- Add MediaType field to JwOrgMediaItem (default: \"video\") read from\n  the API \"type\" field to distinguish audio from video items\n- Declare Audio and Song in InternalChannelFeatures\n- DataVersion 4 to force re-index after key format change",
         "targetAbi": "10.11.0.0",
         "sourceUrl": "https://github.com/dosje/jellyfin-plugin-jworg/releases/download/v0.1.6/Jellyfin.Plugin.JwOrg_0.1.6.zip",
         "checksum": "3f8a1b96d89d8981a10edfaa8fcd478f",
@@ -98,7 +106,7 @@
       },
       {
         "version": "0.1.4.0",
-        "changelog": "- Pipeline now passes -p:Version from the git tag so the DLL assembly\n  version matches the release (e.g. 0.1.4.0 instead of always 0.1.0.0)\n- Implement IRequiresMediaInfoCallback so Jellyfin fetches live media\n  sources at play time instead of using stale cached database values\n- Fix ReadImageUrl to resolve nested size-variant objects (lg/md/sm)\n  from the JW.ORG images API \u2014 thumbnails were always returning null\n- Bump DataVersion to 2 to force re-index of all channel items so\n  fixed metadata and images are picked up immediately after upgrade\n- Add Studios and OfficialRating fields to video detail pages",
+        "changelog": "- Pipeline now passes -p:Version from the git tag so the DLL assembly\n  version matches the release (e.g. 0.1.4.0 instead of always 0.1.0.0)\n- Implement IRequiresMediaInfoCallback so Jellyfin fetches live media\n  sources at play time instead of using stale cached database values\n- Fix ReadImageUrl to resolve nested size-variant objects (lg/md/sm)\n  from the JW.ORG images API — thumbnails were always returning null\n- Bump DataVersion to 2 to force re-index of all channel items so\n  fixed metadata and images are picked up immediately after upgrade\n- Add Studios and OfficialRating fields to video detail pages",
         "targetAbi": "10.11.0.0",
         "sourceUrl": "https://github.com/dosje/jellyfin-plugin-jworg/releases/download/v0.1.4/Jellyfin.Plugin.JwOrg_0.1.4.zip",
         "checksum": "d150dfb335c00e06ad0d29b664274400",
