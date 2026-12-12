@@ -13,8 +13,8 @@
         "changelog": "Removed in 0.2.2 because imageless channel items inherited the banner as a\ncropped fallback tile. Users preferred the banner as the channel's background;\nthe 0.2.3+ listing no longer contains the imageless Featured folders that\nmotivated the removal. DataVersion bumped to 9 to refresh the channel images.",
         "targetAbi": "10.11.0.0",
         "sourceUrl": "https://github.com/p30475344/jellyfin-plugin-jworg/releases/download/v0.2.8/Jellyfin.Plugin.JwOrg_0.2.8.zip",
-        "checksum": "0f1ad82dcd87e04e04c6f07d28eabb33",
-        "timestamp": "2026-12-12T13:33:36Z"
+        "checksum": "801081d0807c16bdb8de33d9ed582208",
+        "timestamp": "2026-12-12T13:36:35Z"
       },
       {
         "version": "0.2.7.0",
