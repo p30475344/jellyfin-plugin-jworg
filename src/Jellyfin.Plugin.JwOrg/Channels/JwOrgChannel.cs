@@ -39,7 +39,7 @@ public sealed class JwOrgChannel : IChannel, IRequiresMediaInfoCallback
     public string Description => "Browse and stream public JW.ORG videos via JW Broadcasting.";
 
     /// <inheritdoc />
-    public string DataVersion => "8";
+    public string DataVersion => "9";
 
     /// <inheritdoc />
     public string HomePageUrl => "https://www.jw.org/";
@@ -68,7 +68,9 @@ public sealed class JwOrgChannel : IChannel, IRequiresMediaInfoCallback
     public Task<DynamicImageResponse> GetChannelImage(ImageType type, CancellationToken cancellationToken)
     {
         var assembly = GetType().Assembly;
-        var resourceName = $"{assembly.GetName().Name}.Images.logo.png";
+        var resourceName = type == ImageType.Backdrop
+            ? $"{assembly.GetName().Name}.Images.banner.png"
+            : $"{assembly.GetName().Name}.Images.logo.png";
         var stream = assembly.GetManifestResourceStream(resourceName);
         if (stream is null) return Task.FromResult(new DynamicImageResponse { HasImage = false });
         return Task.FromResult(new DynamicImageResponse
@@ -82,7 +84,9 @@ public sealed class JwOrgChannel : IChannel, IRequiresMediaInfoCallback
     /// <inheritdoc />
     public IEnumerable<ImageType> GetSupportedChannelImages()
     {
-        return [ImageType.Primary];
+        // Backdrop (banner.png) is the wide channel artwork shown as the channel's
+        // background on the Jellyfin home screen. Removed in 0.2.2, restored on request.
+        return [ImageType.Primary, ImageType.Backdrop];
     }
 
     /// <inheritdoc />
