@@ -4,15 +4,15 @@
     "name": "JW Broadcasting",
     "description": "Browse and stream public JW.ORG videos as a Jellyfin Channel via JW Broadcasting.",
     "overview": "Adds a JW.ORG Channel to Jellyfin. The plugin browses public JW.ORG video categories and streams selected MP4 files directly from JW CDN URLs without downloading media locally.",
-    "owner": "pi-forgejo",
+    "owner": "p30475344",
     "category": "Channels",
-    "imageUrl": "http://192.168.177.37:3010/pi-forgejo/jellyfin-plugin-jworg/raw/branch/main/src/Jellyfin.Plugin.JwOrg/Images/thumbnail.png",
+    "imageUrl": "https://github.com/p30475344/jellyfin-plugin-jworg/raw/main/src/Jellyfin.Plugin.JwOrg/Images/thumbnail.png",
     "versions": [
       {
         "version": "0.2.7.0",
         "changelog": "Fix \"Source Error\" on playback: the plugin now publishes the real media source with each channel item, so the item detail view and the playback callback return the same MediaSource Id and a playable path. Previously Jellyfin exposed a placeholder source (Id = item GUID) that the playback callback could never match -> NoCompatibleStream / Source Error.",
         "targetAbi": "10.11.0.0",
-        "sourceUrl": "http://192.168.177.37:3010/pi-forgejo/jellyfin-plugin-jworg/releases/download/v0.2.7/Jellyfin.Plugin.JwOrg_0.2.7.zip",
+        "sourceUrl": "https://github.com/p30475344/jellyfin-plugin-jworg/releases/download/v0.2.7/Jellyfin.Plugin.JwOrg_0.2.7.zip",
         "checksum": "2fbfa354f5ee17114c3ac301d5055721",
         "timestamp": "2026-12-12T11:37:35Z"
       },

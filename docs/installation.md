@@ -7,7 +7,7 @@ This is the easiest method and keeps the plugin up to date automatically.
 1. Open **Jellyfin Dashboard → Plugins → Repositories**
 2. Click **+** and add the repository URL:
    ```
-   https://raw.githubusercontent.com/dosje/jellyfin-plugin-jworg/main/manifest.json
+   https://raw.githubusercontent.com/p30475344/jellyfin-plugin-jworg/main/manifest.json
    ```
 3. Go to **Catalog**, search for **JW.ORG**, and click **Install**
 4. Restart Jellyfin when prompted
@@ -19,7 +19,7 @@ Use this if you cannot reach the plugin repository from your Jellyfin server, or
 
 ### 1. Download the release ZIP
 
-Download `Jellyfin.Plugin.JwOrg_<version>.zip` from the [Releases](https://github.com/dosje/jellyfin-plugin-jworg/releases) page.
+Download `Jellyfin.Plugin.JwOrg_<version>.zip` from the [Releases](https://github.com/p30475344/jellyfin-plugin-jworg/releases) page.
 
 ### 2. Locate your Jellyfin plugin directory
 

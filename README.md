@@ -19,7 +19,7 @@ Unofficial Jellyfin Channel plugin that lets you browse and stream public JW.ORG
 1. Open **Jellyfin Dashboard → Plugins → Repositories**
 2. Add the repository URL:
    ```
-   http://192.168.177.37:3010/pi-forgejo/jellyfin-plugin-jworg/raw/branch/main/manifest.json
+   https://raw.githubusercontent.com/p30475344/jellyfin-plugin-jworg/main/manifest.json
    ```
 3. Go to **Catalog**, find **JW Broadcasting**, and click **Install**
 4. Restart Jellyfin
