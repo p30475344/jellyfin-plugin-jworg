@@ -53,7 +53,7 @@ public sealed class JwOrgClient : IJwOrgClient
     public Task<JwOrgCategory> GetCategoryAsync(string languageCode, string categoryKey, PluginConfiguration configuration, int startIndex, int? limit, CancellationToken cancellationToken)
     {
         var normalizedLanguage = NormalizeLanguageCode(languageCode);
-        var safeLimit = Math.Clamp(limit ?? 100, 1, 100);
+        var safeLimit = Math.Clamp(limit ?? 200, 1, 200);
         var safeStartIndex = Math.Max(0, startIndex);
         var cacheKey = $"category:{normalizedLanguage}:{categoryKey}:{safeStartIndex}:{safeLimit}";
 

@@ -39,7 +39,7 @@ public sealed class JwOrgChannel : IChannel, IRequiresMediaInfoCallback
     public string Description => "Browse and stream public JW.ORG videos via JW Broadcasting.";
 
     /// <inheritdoc />
-    public string DataVersion => "9";
+    public string DataVersion => "10";
 
     /// <inheritdoc />
     public string HomePageUrl => "https://www.jw.org/";
@@ -54,7 +54,7 @@ public sealed class JwOrgChannel : IChannel, IRequiresMediaInfoCallback
         {
             MediaTypes = [ChannelMediaType.Video, ChannelMediaType.Audio],
             ContentTypes = [ChannelMediaContentType.Clip, ChannelMediaContentType.Song],
-            MaxPageSize = 100,
+            MaxPageSize = 200,
             SupportsContentDownloading = false,
             AutoRefreshLevels = 2,
             DefaultSortFields = [ChannelItemSortField.DateCreated, ChannelItemSortField.Name]

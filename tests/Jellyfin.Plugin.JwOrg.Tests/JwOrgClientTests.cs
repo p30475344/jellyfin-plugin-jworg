@@ -53,6 +53,32 @@ public sealed class JwOrgClientTests
         Assert.Equal(1, category.TotalRecordCount);
     }
 
+    [Fact]
+    public async Task GetCategoryClampsLimitToMaximumPageSize()
+    {
+        string? requestedUrl = null;
+        var handler = new FakeHandler(request =>
+        {
+            requestedUrl = request.RequestUri?.ToString();
+            return """
+            {
+              "category": { "key": "VODSJJMeetings", "name": "Singt voller Freude" },
+              "pagination": { "totalCount": 0 }
+            }
+            """;
+        });
+
+        var client = new JwOrgClient(new HttpClient(handler), new JwOrgCache(), NullLogger<JwOrgClient>.Instance);
+
+        await client.GetCategoryAsync("E", "VODSJJMeetings", new PluginConfiguration(), 0, 500, CancellationToken.None);
+        Assert.NotNull(requestedUrl);
+        Assert.Contains("limit=200", requestedUrl);
+        Assert.DoesNotContain("limit=500", requestedUrl);
+
+        await client.GetCategoryAsync("E", "VODSJJMeetings", new PluginConfiguration(), 0, null, CancellationToken.None);
+        Assert.Contains("limit=200", requestedUrl);
+    }
+
     private sealed class FakeHandler : HttpMessageHandler
     {
         private readonly Func<HttpRequestMessage, string> _respond;
