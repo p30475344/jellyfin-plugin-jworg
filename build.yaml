@@ -1,6 +1,6 @@
 name: "JW.ORG"
 guid: "e6c6a305-c81f-41d4-a7b0-576a248110cb"
-version: "0.2.8.0"
+version: "0.2.9.0"
 targetAbi: "10.11.0.0"
 framework: "net9.0"
 overview: "Browse and stream public JW.ORG videos as a Jellyfin Channel."
