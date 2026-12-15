@@ -9,12 +9,20 @@
     "imageUrl": "https://github.com/p30475344/jellyfin-plugin-jworg/raw/main/src/Jellyfin.Plugin.JwOrg/Images/thumbnail.png",
     "versions": [
       {
+        "version": "0.2.9.0",
+        "changelog": "The plugin capped category listings at 100 items in two places:\nInternalChannelFeatures.MaxPageSize told Jellyfin to request at most 100\nper page, and GetCategoryAsync clamped the limit to 100. Large categories\n(e.g. 'Singt voller Freude f\u00fcr Jehova - Zusammenk\u00fcnfte', 164 items) showed\nonly the first 100 entries. The JW.ORG mediator API accepts limit=200 and\nstill paginates via offset, so both caps now sit at 200. DataVersion\nbumped to 10 to refresh cached channel listings.",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "https://github.com/p30475344/jellyfin-plugin-jworg/releases/download/v0.2.9/Jellyfin.Plugin.JwOrg_0.2.9.zip",
+        "checksum": "64c250c1cb575f9be86e1c85460f3b74",
+        "timestamp": "2026-12-15T11:50:54Z"
+      },
+      {
         "version": "0.2.8.0",
         "changelog": "Removed in 0.2.2 because imageless channel items inherited the banner as a\ncropped fallback tile. Users preferred the banner as the channel's background;\nthe 0.2.3+ listing no longer contains the imageless Featured folders that\nmotivated the removal. DataVersion bumped to 9 to refresh the channel images.",
         "targetAbi": "10.11.0.0",
         "sourceUrl": "https://github.com/p30475344/jellyfin-plugin-jworg/releases/download/v0.2.8/Jellyfin.Plugin.JwOrg_0.2.8.zip",
-        "checksum": "801081d0807c16bdb8de33d9ed582208",
-        "timestamp": "2026-12-12T13:36:35Z"
+        "checksum": "0f1ad82dcd87e04e04c6f07d28eabb33",
+        "timestamp": "2026-12-12T13:33:36Z"
       },
       {
         "version": "0.2.7.0",
